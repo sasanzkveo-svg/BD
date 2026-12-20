@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Shaye!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-screen celebration canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle floating hearts & sparkles backdrop -->
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Toast notifications -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Floating music box toggle -->
+  <button id="musicBtn" class="music-btn" type="button" aria-pressed="false" title="Play Birthday Tune">
+    <span class="music-icon" aria-hidden="true">🎵</span>
+    <span id="musicLabel">Play Birthday Tune</span>
+  </button>
+
+  <main class="page">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero card-glow" id="top">
+      <div class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        OFFICIAL BIRTHDAY APOLOGY &amp; APPRECIATION HQ
+      </div>
+
+      <h1 class="hero-title">
+        Happy Birthday,<br />
+        <span class="name-highlight">Shaye!</span>
+        <span class="title-emoji" aria-hidden="true">🎂</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        I know you're mad at me right now (and honestly, fair)… so before you throw me
+        out the window, I built you a little corner of the internet to celebrate the
+        coolest birthday girl ever.
+      </p>
+
+      <!-- Interactive Birthday Cake -->
+      <div class="cake-stage">
+        <p class="cake-hint" id="cakeHint">Tap all 5 candles to blow them out &amp; make a wish ✨</p>
+        <div class="cake-wrap" role="group" aria-label="Interactive birthday cake with 5 candles">
+          <div class="candles-row" id="candlesRow">
+            <button class="candle" type="button" data-index="0" aria-label="Blow out candle 1">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-rose"></span>
+            </button>
+            <button class="candle" type="button" data-index="1" aria-label="Blow out candle 2">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-gold"></span>
+            </button>
+            <button class="candle" type="button" data-index="2" aria-label="Blow out candle 3">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-lav"></span>
+            </button>
+            <button class="candle" type="button" data-index="3" aria-label="Blow out candle 4">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-peach"></span>
+            </button>
+            <button class="candle" type="button" data-index="4" aria-label="Blow out candle 5">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-mint"></span>
+            </button>
+          </div>
+
+          <div class="cake-body" aria-hidden="true">
+            <div class="cake-icing">
+              <span class="drip d1"></span>
+              <span class="drip d2"></span>
+              <span class="drip d3"></span>
+              <span class="drip d4"></span>
+              <span class="drip d5"></span>
+            </div>
+            <div class="cake-top-tier">
+              <span class="sprinkle s1"></span>
+              <span class="sprinkle s2"></span>
+              <span class="sprinkle s3"></span>
+              <span class="sprinkle s4"></span>
+              <span class="sprinkle s5"></span>
+              <span class="sprinkle s6"></span>
+            </div>
+            <div class="cake-bottom-tier">
+              <span class="cake-label">FOR SHAYE</span>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <button id="relightBtn" class="ghost-btn hidden" type="button">
+          🕯️ Relight Candles
+        </button>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#forgive" class="btn btn-primary" id="openGiftBtn">
+          Open Your Birthday Gift 💕
+        </a>
+        <button type="button" class="btn btn-secondary" id="confettiBtn">
+          Emergency Confetti 🎉
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== FORGIVENESS MINI-GAME ==================== -->
+    <section class="section card" id="forgive">
+      <span class="section-eyebrow">EXHIBIT A • VERY SERIOUS QUESTION</span>
+      <h2 class="section-title">Okay real talk, Shaye… are you still mad at me?</h2>
+      <p class="section-desc">
+        Take your time. Choose honestly. (Definitely nothing suspicious about the second button.)
+      </p>
+
+      <div id="forgiveArena" class="forgive-arena">
+        <div id="forgivePrompt">
+          <div class="bear-box" aria-hidden="true">
+            <!-- Cute pleading bear SVG -->
+            <svg viewBox="0 0 180 150" class="bear-svg">
+              <circle cx="52" cy="44" r="20" fill="#d9a585" />
+              <circle cx="52" cy="44" r="11" fill="#f3c6b8" />
+              <circle cx="128" cy="44" r="20" fill="#d9a585" />
+              <circle cx="128" cy="44" r="11" fill="#f3c6b8" />
+              <ellipse cx="90" cy="84" rx="52" ry="46" fill="#e5b393" />
+              <ellipse cx="90" cy="94" rx="22" ry="17" fill="#fff0e4" />
+              <!-- Pleading eyes -->
+              <circle cx="71" cy="76" r="8" fill="#3b232e" />
+              <circle cx="68" cy="73" r="3" fill="#fff" />
+              <circle cx="74" cy="79" r="1.4" fill="#fff" />
+              <circle cx="109" cy="76" r="8" fill="#3b232e" />
+              <circle cx="106" cy="73" r="3" fill="#fff" />
+              <circle cx="112" cy="79" r="1.4" fill="#fff" />
+              <!-- Blush -->
+              <ellipse cx="55" cy="90" rx="9" ry="5" fill="#ff9bb2" opacity="0.7" />
+              <ellipse cx="125" cy="90" rx="9" ry="5" fill="#ff9bb2" opacity="0.7" />
+              <!-- Cute eyebrows -->
+              <path d="M60 63 Q69 57 78 62" stroke="#6f4335" stroke-width="3" fill="none" stroke-linecap="round" />
+              <path d="M120 63 Q111 57 102 62" stroke="#6f4335" stroke-width="3" fill="none" stroke-linecap="round" />
+              <!-- Nose & mouth -->
+              <ellipse cx="90" cy="89" rx="6" ry="4.5" fill="#4f2c33" />
+              <path d="M84 98 Q90 94 96 98" stroke="#4f2c33" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <!-- Holding little pink flower -->
+              <g class="flower-wiggle">
+                <line x1="128" y1="138" x2="146" y2="108" stroke="#4ca866" stroke-width="4" stroke-linecap="round" />
+                <circle cx="146" cy="100" r="6" fill="#ff6b98" />
+                <circle cx="154" cy="106" r="6" fill="#ff6b98" />
+                <circle cx="146" cy="112" r="6" fill="#ff6b98" />
+                <circle cx="138" cy="106" r="6" fill="#ff6b98" />
+                <circle cx="146" cy="106" r="5" fill="#ffd166" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="arena-buttons" id="arenaButtons">
+            <button type="button" class="btn btn-primary btn-forgive" id="yesForgiveBtn">
+              Fine, I forgive you (a little) 💕
+            </button>
+            <button type="button" class="btn btn-runaway" id="noMadBtn">
+              Still mad 😤
+            </button>
+          </div>
+          <p class="tiny-note" id="dodgeCounter"></p>
+        </div>
+
+        <div id="forgiveSuccess" class="forgive-success hidden">
+          <div class="bear-box" aria-hidden="true">
+            <!-- Happy blushing bear holding a heart -->
+            <svg viewBox="0 0 180 150" class="bear-svg bear-bounce">
+              <circle cx="52" cy="44" r="20" fill="#d9a585" />
+              <circle cx="52" cy="44" r="11" fill="#f3c6b8" />
+              <circle cx="128" cy="44" r="20" fill="#d9a585" />
+              <circle cx="128" cy="44" r="11" fill="#f3c6b8" />
+              <ellipse cx="90" cy="84" rx="52" ry="46" fill="#e5b393" />
+              <ellipse cx="90" cy="94" rx="22" ry="17" fill="#fff0e4" />
+              <!-- Happy arched eyes -->
+              <path d="M62 78 Q71 67 80 78" stroke="#3b232e" stroke-width="4" fill="none" stroke-linecap="round" />
+              <path d="M100 78 Q109 67 118 78" stroke="#3b232e" stroke-width="4" fill="none" stroke-linecap="round" />
+              <!-- Rosy blush -->
+              <ellipse cx="53" cy="90" rx="11" ry="6" fill="#ff7fa0" opacity="0.85" />
+              <ellipse cx="127" cy="90" rx="11" ry="6" fill="#ff7fa0" opacity="0.85" />
+              <!-- Smile -->
+              <ellipse cx="90" cy="88" rx="6" ry="4.5" fill="#4f2c33" />
+              <path d="M80 96 Q90 108 100 96" stroke="#4f2c33" stroke-width="2.8" fill="none" stroke-linecap="round" />
+              <!-- Floating heart -->
+              <path
+                d="M90 134 C90 134 65 117 65 103 C65 95 72 90 79 92 C84 93 88 97 90 101 C92 97 96 93 101 92 C108 90 115 95 115 103 C115 117 90 134 90 134 Z"
+                fill="#ff4d7d"
+                class="heart-pulse"
+              />
+            </svg>
+          </div>
+          <h3 class="success-title">YAY! Thank you, Shaye! 💖</h3>
+          <p class="success-text">
+            I promise I won't take it for granted. Now let's officially upgrade this day to
+            <strong>Best Birthday Ever</strong> status — cake, laughs, and zero boyfriend nonsense!
+          </p>
+          <button type="button" class="ghost-btn" id="replayGameBtn">
+            Wait, I want to chase the button again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MOOD-O-METER ==================== -->
+    <section class="section card" id="mood">
+      <span class="section-eyebrow">EXHIBIT B • LIVE DIAGNOSTIC</span>
+      <h2 class="section-title">Current Anger Level Toward Me</h2>
+      <p class="section-desc">Drag the slider honestly so I know how many desserts to bring.</p>
+
+      <div class="mood-panel">
+        <div class="mood-face-wrap" aria-hidden="true">
+          <svg id="moodSvg" viewBox="0 0 120 120" class="mood-svg">
+            <circle id="moodHead" cx="60" cy="60" r="46" fill="#ffe29a" stroke="#e3a84a" stroke-width="4" />
+            <!-- Steam clouds (visible at high anger) -->
+            <g id="moodSteam" opacity="0">
+              <circle cx="14" cy="40" r="9" fill="#ffffff" />
+              <circle cx="22" cy="30" r="6" fill="#ffffff" />
+              <circle cx="106" cy="40" r="9" fill="#ffffff" />
+              <circle cx="98" cy="30" r="6" fill="#ffffff" />
+            </g>
+            <!-- Eyes -->
+            <circle id="moodEyeL" cx="43" cy="52" r="5.5" fill="#3d2431" />
+            <circle id="moodEyeR" cx="77" cy="52" r="5.5" fill="#3d2431" />
+            <!-- Eyebrows -->
+            <path id="moodBrowL" d="M33 41 Q43 37 52 41" stroke="#3d2431" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <path id="moodBrowR" d="M68 41 Q77 37 87 41" stroke="#3d2431" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <!-- Blush -->
+            <ellipse id="moodBlushL" cx="32" cy="68" rx="8" ry="4.5" fill="#ff7fa0" opacity="0.65" />
+            <ellipse id="moodBlushR" cx="88" cy="68" rx="8" ry="4.5" fill="#ff7fa0" opacity="0.65" />
+            <!-- Mouth -->
+            <path id="moodMouth" d="M44 74 Q60 90 76 74" stroke="#3d2431" stroke-width="4" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="mood-controls">
+          <div class="mood-value-row">
+            <span class="mood-label-sm">Angels</span>
+            <span id="moodPercent" class="mood-percent">35%</span>
+            <span class="mood-label-sm">Call Police</span>
+          </div>
+          <input
+            type="range"
+            id="moodSlider"
+            class="mood-slider"
+            min="0"
+            max="100"
+            value="35"
+            aria-label="Current anger level toward boyfriend"
+          />
+          <p id="moodCaption" class="mood-caption">
+            Mild side-eye detected. Deploying snacks &amp; compliments immediately.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOVE & APOLOGY LETTER ==================== -->
+    <section class="section card" id="letter">
+      <span class="section-eyebrow">EXHIBIT C • NO JOKES, JUST MY HEART</span>
+      <h2 class="section-title">A Real Birthday Note For You</h2>
+      <p class="section-desc">Tap the wax seal to open your letter, Shaye.</p>
+
+      <div class="envelope-stage">
+        <div id="envelope" class="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Open Shaye's birthday letter">
+          <div class="env-back"></div>
+          <div class="env-letter">
+            <div class="letter-paper">
+              <p class="letter-salutation">Dear Shaye,</p>
+              <p>
+                Happy Birthday! First and most importantly, today is entirely about you —
+                not my dumb mistakes, not my bad timing, just you and how lucky the world is
+                that you exist.
+              </p>
+              <p>
+                I'm genuinely sorry for making you upset. You deserve patience, effort,
+                and to always feel heard and cherished — especially on your birthday.
+                No excuses, just me owning it and wanting to do better for you.
+              </p>
+              <p>
+                Thank you for being so bright, funny, warm, and impossibly cute even when
+                you're giving me the world's most terrifying side-eye. My favorite days
+                are always the ones with you in them.
+              </p>
+              <p>
+                I hope this next year brings you endless laughter, amazing food, zero stress,
+                and every good thing you've been dreaming of. Whenever you're ready, I'm right
+                here ready to celebrate you properly.
+              </p>
+              <p class="letter-sign">
+                With all my love (and snacks),<br />
+                <span>Your slightly nervous boyfriend 💕</span>
+              </p>
+            </div>
+          </div>
+          <div class="env-pocket"></div>
+          <div class="env-flap"></div>
+          <div class="wax-seal" aria-hidden="true">S</div>
+        </div>
+        <button id="toggleLetterBtn" class="ghost-btn" type="button">
+          💌 Open Letter
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== COURTROOM EXCUSE ROASTER ==================== -->
+    <section class="section card two-col-card" id="fun">
+      <div class="sub-panel">
+        <span class="section-eyebrow">COURTROOM DEFENSE</span>
+        <h3 class="sub-title">Generate a Bad Excuse (and Roast It)</h3>
+        <p class="sub-desc">Case #2026-BDAY: Me vs. Being a Silly Boyfriend.</p>
+        <div class="excuse-box" id="excuseBox">
+          <p class="excuse-text" id="excuseText">Tap below to hear the terrible excuse I definitely won't actually use.</p>
+          <p class="excuse-verdict hidden" id="excuseVerdict"></p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-full" id="excuseBtn">
+          ⚖️ Hear My Terrible Excuse
+        </button>
+      </div>
+
+      <div class="sub-panel">
+        <span class="section-eyebrow">COMPLIMENT JAR</span>
+        <h3 class="sub-title">Why Shaye Is Actually Amazing</h3>
+        <p class="sub-desc">Tap as many times as you want. (Free forever.)</p>
+        <div class="compliment-box" id="complimentBox">
+          <p class="compliment-text" id="complimentText">Ready when you are, birthday girl ✨</p>
+          <span class="compliment-count" id="complimentCount">Collected: 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="complimentBtn">
+          ✨ Pull a Compliment
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VOUCHER BOOK ==================== -->
+    <section class="section card" id="vouchers">
+      <span class="section-eyebrow">EXHIBIT D • OFFICIAL BIRTHDAY PERKS</span>
+      <h2 class="section-title">Shaye's Redeemable Voucher Book</h2>
+      <p class="section-desc">
+        Click any coupon to claim it. I'll remember your choices right here in this browser.
+      </p>
+
+      <div id="voucherGrid" class="voucher-grid"></div>
+    </section>
+
+    <!-- ==================== VERDICT NOTE BOX ==================== -->
+    <section class="section card" id="verdict">
+      <span class="section-eyebrow">FINAL STEP • YOUR CALL</span>
+      <h2 class="section-title">Send Your Official Birthday Verdict</h2>
+      <p class="section-desc">
+        Write what you want for dinner, a birthday wish, or exactly how much trouble I'm still in.
+      </p>
+
+      <form id="noteForm" class="note-form">
+        <textarea
+          id="noteInput"
+          rows="3"
+          maxlength="300"
+          placeholder="Example: Dinner better be sushi, and bring flowers..."
+          required
+        ></textarea>
+        <button type="submit" class="btn btn-primary">
+          Save My Verdict 💌
+        </button>
+      </form>
+
+      <div id="savedNotesWrap" class="saved-notes hidden">
+        <div class="saved-notes-header">
+          <h4>Saved Verdicts from Shaye</h4>
+          <button type="button" id="clearNotesBtn" class="tiny-link">Clear</button>
+        </div>
+        <ul id="savedNotesList" class="notes-list"></ul>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <p>
+        Handcrafted with maximum regret &amp; maximum love for
+        <strong>Shaye's Birthday</strong>
+        <button type="button" id="secretHeartBtn" class="secret-heart" aria-label="Secret heart button">
+          ❤️
+        </button>
+      </p>
+      <p class="footer-sub">Psst… try tapping that little heart 3 times.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
